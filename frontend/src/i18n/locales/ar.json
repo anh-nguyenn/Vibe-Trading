@@ -15,7 +15,7 @@
     "shannon": "تشخيص المحفظة (Shannon)"
   },
   "app": {
-    "version": "v0.1.19"
+    "version": "v0.1.20"
   },
   "navigation": {
     "menu": "استعرض الميزات",
@@ -37,7 +37,6 @@
       "scheduled": "كرر مهمة بحثية وفق جدول زمني.",
       "runtime": "تحقق من اتصالات الوسطاء وحالة تشغيل التداول.",
       "settings": "اضبط النماذج ومصادر البيانات واتصالات الوسطاء.",
-      "pixelOffice": "خطط لمهام البحث ووزعها. إسناد المهمة لا يبدأ تنفيذها؛ الرتب مجرد تسميات ولا تمنح صلاحيات تداول.",
       "paperTrading": "اختبر التداول اليومي بأموال افتراضية. لا تُرسل أوامر إلى الوسيط. النتائج تستثني التوزيعات النقدية ولا تمثل العائد الإجمالي.",
       "researchArtifacts": "احفظ التحليلات المدعومة بالأدلة وأعد استخدامها عبر الجلسات.",
       "researchLab": "اختبر التكاليف ومعلمات خارج العينة المثبتة وتعريفات العوامل والأدلة المحفوظة."
@@ -51,7 +50,6 @@
       "scheduled": "أدخل تعليمات البحث وتكراره واحفظها. يلزم تفعيل المجدول المحلي لتشغيل المهام، وإعداد قناة لإرسال النتائج.",
       "runtime": "اضبط اتصال الوسيط أولاً في الإعدادات أو صفحة المحفظة. تعتمد عمليات التداول المتاحة على قدرات الوسيط والتفويض الذي تمنحه.",
       "settings": "اضبط نموذجاً للبدء. أضف مصادر بيانات أو اتصالات وسطاء حسب المهمة؛ لا يحتاج بحث بيانات السوق العامة إلى حساب وسيط.",
-      "pixelOffice": "خطط لمهام البحث ووزعها. إسناد المهمة لا يبدأ تنفيذها؛ الرتب مجرد تسميات ولا تمنح صلاحيات تداول.",
       "paperTrading": "تُستخدم الشموع اليومية المكتملة فقط. تقرأ الاستراتيجيات بيانات الأيام السابقة وتنفذ بسعر إغلاق يوم التنفيذ. انتظر 30 دقيقة بعد الإغلاق المعتاد؛ لا تُجدول أي عمليات تلقائية.",
       "researchArtifacts": "ابحث في التحليلات السابقة وافتح أي مراجعة أو أنشئ مراجعة مرتبطة بأدلة جديدة. تبقى الاستنتاجات السابقة دون تغيير.",
       "researchLab": "اختبر التكاليف ومعلمات خارج العينة المثبتة وتعريفات العوامل والأدلة المحفوظة."
@@ -85,7 +83,6 @@
     "mainNavigation": "التنقل الرئيسي",
     "about": "حول",
     "sessionsLoadFailed": "تعذر تحميل المحادثات.",
-    "pixelOffice": "المكتب البكسلي",
     "paperTrading": "التداول التجريبي",
     "researchArtifacts": "مخرجات البحث",
     "researchLab": "مختبر الأبحاث"
@@ -1140,6 +1137,7 @@
         "ca_equity": "الأسهم الكندية",
         "taiwan_equity": "الأسهم التايوانية",
         "vietnam_equity": "أسهم فيتنام",
+        "europe_equity": "الأسهم الأوروبية",
         "ar_equity": "الأسهم الأرجنتينية",
         "br_equity": "الأسهم البرازيلية",
         "uk_equity": "الأسهم البريطانية",
@@ -1193,6 +1191,20 @@
     "reasoningStrength": "جهد الاستدلال",
     "unknownProvider": "مزوّد غير معروف",
     "unknownModel": "نموذج غير معروف",
+    "sessionModel": "Session model",
+    "inheritedModel": "Inherited",
+    "changeModel": "Change model",
+    "provider": "Provider",
+    "model": "Model",
+    "useInheritedModel": "Use inherited model",
+    "modelUpdated": "Session model updated",
+    "modelUpdateFailed": "Failed to update session model",
+    "compactContext": "Compact context",
+    "contextCompacted": "Context compacted",
+    "compactFailed": "Failed to compact context",
+    "forkFromHere": "Fork from here",
+    "sessionForked": "Session forked",
+    "forkFailed": "Failed to fork session",
     "connectionLostReconnect": "فُقد الاتصال، جارٍ إعادة الاتصال…",
     "connectionRestored": "تمت استعادة الاتصال",
     "agentWorking": "جارٍ بدء العمل…",
@@ -1212,6 +1224,8 @@
     "describeGoal": "صف هدف البحث لإرفاقه بهذه الجلسة",
     "placeholder": "مثال: اختبر استراتيجية بسيطة للمتوسط المتحرك على 000001.SZ خلال عام 2024",
     "send": "إرسال",
+    "answerPlaceholder": "اكتب إجابة",
+    "toolResultImageAlt": "نتيجة الأداة",
     "messageInputLabel": "رسالة إلى الوكيل",
     "inputHint": "Enter للإرسال · Shift+Enter لسطر جديد",
     "editGoalObjectiveLabel": "تعديل هدف البحث",
@@ -1278,7 +1292,10 @@
       "failed": "فشل",
       "steps": "{{count}} خطوات",
       "continue": "متابعة",
-      "reattach": "إعادة الاتصال"
+      "reattach": "إعادة الاتصال",
+      "interrupted": "انقطع — أُعيد تشغيل الخادم قبل انتهاء هذا الدور",
+      "interruptedStep": "انقطع قبل أن يكتمل",
+      "partial": "انقطع عند إيقاف الدور"
     },
     "resumeConnector": "استئناف الموصل",
     "resumeConnectorTitle": "مسح مفتاح الإيقاف واستئناف نشاط الموصل",
@@ -1286,6 +1303,20 @@
     "failedToResumeConnector": "فشل استئناف الموصل.",
     "tokenUsage": {
       "live": "رموز"
+    },
+    "turnFailed": "فشل التنفيذ",
+    "notice": {
+      "compaction": "لُخّصت المحادثة السابقة"
+    },
+    "queue": {
+      "placeholder": "أضف رسالة — تنضم بعد الخطوة الحالية",
+      "label": "الرسائل المنتظرة",
+      "queued": "في الانتظار",
+      "delivering": "تنضم إلى المحادثة…",
+      "discard": "إزالة الرسالة المنتظرة",
+      "discardFailed": "هذه الرسالة تنضم إلى المحادثة بالفعل",
+      "failed": "تعذّر وضع الرسالة في الانتظار",
+      "send": "أضف إلى الانتظار"
     }
   },
   "runDetail": {
@@ -1481,6 +1512,7 @@
         "uk_equity": "أسهم بريطانية",
         "taiwan_equity": "الأسهم التايوانية",
         "vietnam_equity": "أسهم فيتنامية",
+        "europe_equity": "الأسهم الأوروبية",
         "other": "أخرى"
       }
     },
@@ -1540,11 +1572,8 @@
     "volatility": "التذبذب",
     "winRate": "معدل الفوز",
     "profitFactor": "عامل الربح",
-    "avgWin": "متوسط الربح",
-    "avgLoss": "متوسط الخسارة",
     "trades": "عدد التداولات",
     "maxConsecLosses": "أقصى خسائر متتالية",
-    "exposureTime": "وقت التعرّض",
     "avgHoldingPeriod": "متوسط فترة الاحتفاظ",
     "better": "أفضل",
     "worse": "أسوأ",
@@ -1760,7 +1789,10 @@
       "entry_cost_return": "تكلفة الدخول / القيمة الاسمية للأسهم",
       "higher": "أعلى",
       "lower": "أقل",
-      "equal": "متساوٍ"
+      "equal": "متساوٍ",
+      "scenarioBasis": "تستخدم كلتا الاستراتيجيتين الطلب المكتمل وشبكة واحدة مشتركة للسعر × التقلب. الفرق هو الاستراتيجية ناقص الأساس، للوصف فقط.",
+      "deltaGrid": "فرق الربح والخسارة",
+      "gridCapped": "تستخدم شبكات المقارنة {{count}} نقطة سعر كحد أقصى."
     }
   },
   "alphaZoo": {
@@ -1828,6 +1860,7 @@
     "rankBy": "الترتيب حسب",
     "pickAtLeast2": "اختر عاملَي ألفا على الأقل.",
     "enterAtLeast2": "أدخل معرّفي ألفا مختلفين على الأقل للمقارنة.",
+    "universeNotOffered": "لا يوفّر الخادم الكون {{universe}}. اختر كونًا آخر.",
     "winner": "الفائز",
     "compared": "تمت المقارنة",
     "rankedBy": "الترتيب حسب",
@@ -1862,6 +1895,7 @@
     "universeOption": {
       "csi300": "CSI 300 (الصين A)",
       "sp500": "S&P 500 (الولايات المتحدة)",
+      "nifty100": "NIFTY 100 (الهند)",
       "btc-usdt": "BTC-USDT (عملات رقمية)",
       "equity_cn": "أسهم الصين A",
       "equity_us": "أسهم أمريكية",
@@ -1899,7 +1933,6 @@
     "selectAlphaForCompare": "حدّد {{id}} للمقارنة",
     "failedToLoadAlpha": "تعذّر تحميل ألفا",
     "failedToStartBench": "تعذّر بدء الاختبار المعياري",
-    "singleAssetHint": "{{message}} جرّب `sp500` أو `csi300` للحصول على معامل IC مقطعي ذي دلالة.",
     "benchStreamError": "خطأ في تدفق الاختبار المعياري",
     "job": "المهمة {{id}}…",
     "compareStreamError": "خطأ في تدفق المقارنة",
@@ -2134,6 +2167,7 @@
     "presets": {
       "investment_committee": "مراجعة لجنة الاستثمار",
       "quant_strategy_desk": "مكتب الاستراتيجيات الكمية",
+      "research": "البحث",
       "value_investing_committee": "لجنة الاستثمار القيمي"
     }
   },
@@ -2545,7 +2579,7 @@
     "ready_tushare_ready": "تم إعداد Tushare. يحتاج CSI 300 أيضًا إلى صلاحيات الأسعار اليومية وعوامل التعديل ومكونات المؤشر التاريخية.",
     "ready_tushare_token_missing": "يحتاج CSI 300 إلى رمز Tushare وصلاحيات البيانات. اضبطها في الإعدادات أو اختر S&P 500.",
     "ready_tushare_dependency_missing": "ثبّت Tushare أو اختر S&P 500.",
-    "ready_single_asset": "BTC-USDT أصل واحد؛ يحتاج IC المقطعي إلى مجموعة أسهم. اختر CSI 300 أو S&P 500.",
+    "ready_single_asset": "{{universe}} أصل واحد؛ يحتاج IC المقطعي إلى مجموعة أسهم. اختر إحدى مجموعات الأسهم.",
     "stage_loading_data": "جارٍ تحميل مجموعة الأسهم والأسعار التاريخية…",
     "stage_preparing_returns": "جارٍ إعداد العوائد المستقبلية…",
     "stage_computing": "جارٍ حساب درجات العوامل…",
@@ -2597,41 +2631,6 @@
     "preview": "نجح الاختبار: {{preview}}",
     "error": "فشل اختبار المزوّد: {{error}}",
     "waiting": "يستغرق المزوّد وقتًا أطول من المعتاد ({{seconds}} ث). سيستمر الطلب حتى انتهاء مهلة الخادم."
-  },
-  "pixelOffice": {
-    "title": "المكتب البكسلي",
-    "description": "خطط لمهام البحث ووزعها. إسناد المهمة لا يبدأ تنفيذها؛ الرتب مجرد تسميات ولا تمنح صلاحيات تداول.",
-    "refresh": "تحديث",
-    "loading": "جارٍ تحميل المكتب…",
-    "unavailable": "المكتب غير متاح. حاول التحديث.",
-    "floor": "مساحة المكتب",
-    "taskCount": "المهام المفتوحة: {{count}}",
-    "board": "لوحة المهام",
-    "empty": "لا توجد مهام بعد.",
-    "assignee": "المسؤول",
-    "unassigned": "غير مسندة",
-    "result": "نتيجة الإنجاز",
-    "complete": "تسجيل الإنجاز",
-    "create": "إنشاء مهمة",
-    "taskTitle": "عنوان المهمة",
-    "instructions": "التعليمات",
-    "priority": "الأولوية",
-    "ranksTitle": "الرتب التنظيمية",
-    "priorities": {
-      "low": "منخفضة",
-      "normal": "عادية",
-      "high": "عالية"
-    },
-    "statuses": {
-      "queued": "في الانتظار",
-      "assigned": "مسندة",
-      "completed": "مكتملة"
-    },
-    "ranks": {
-      "Operator": "عضو",
-      "Senior": "عضو خبير",
-      "Lead": "قائد"
-    }
   },
   "runnerBudget": {
     "unavailable": "حالة تكلفة النموذج غير متاحة.",
@@ -2784,6 +2783,8 @@
     "failed": "فشل",
     "report": "تقرير البحث",
     "download": "تنزيل JSON",
+    "downloadOosCsv": "CSV لقيمة المحفظة خارج العينة",
+    "downloadFoldsCsv": "CSV لتدقيق الطيات",
     "scenario": "السيناريو",
     "return": "العائد",
     "drawdown": "التراجع",

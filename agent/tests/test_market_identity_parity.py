@@ -13,7 +13,7 @@ from __future__ import annotations
 import pytest
 
 from backtest.engines._market_hooks import _MARKET_CURRENCY, _detect_market
-from src.agent.instrument_identity import _infer_currency, _infer_venue, _scan_symbols
+from src.product.identity.normalize import _infer_currency, _infer_venue, _scan_symbols
 from src.tools.symbol_search_tool import _from_yahoo_symbol
 
 # market -> (project symbol, Yahoo's spelling of it, symbol-search label)
@@ -30,6 +30,7 @@ _SAMPLES: dict[str, tuple[str, str, str]] = {
     "uk_equity": ("VOD.L", "VOD.L", "uk"),
     "vietnam_equity": ("VIC.VN", "VIC.VN", "vn"),
     "taiwan_equity": ("2330.TW", "2330.TW", "tw"),
+    "europe_equity": ("SAP.DE", "SAP.DE", "europe"),
 }
 
 # Crypto has a currency row but no listing suffix: its pairs carry the quote.

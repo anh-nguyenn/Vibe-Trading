@@ -61,6 +61,14 @@ _SINGLE_CURRENCY_VENUES: tuple[tuple[re.Pattern[str], str], ...] = (
     (re.compile(r"^[A-Z0-9&.\-]+\.BA$", re.I), "ARS"),
     (re.compile(r"^[A-Z0-9]+\.SA$", re.I), "BRL"),
     (re.compile(r"^[A-Z0-9&.\-]+\.(?:TO|V)$", re.I), "CAD"),
+    # Euronext, Xetra, SIX and Borsa Italiana also list ETF lines in USD/GBP
+    # beside the home-currency line; only the home line enters the pool.
+    (re.compile(r"^[A-Z0-9&.\-]+\.(?:DE|PA|AS|MI)$", re.I), "EUR"),
+    (re.compile(r"^[A-Z0-9&.\-]+\.SW$", re.I), "CHF"),
+    (re.compile(r"^[A-Z0-9&.\-]+\.WA$", re.I), "PLN"),
+    # TWSE also lists foreign-currency ETF lines (Yahoo: 00625K.TW CNY,
+    # 00636K.TW USD); the Taiwan engine prices in TWD only.
+    (re.compile(r"^[A-Z0-9]+\.TWO?$", re.I), "TWD"),
 )
 
 
@@ -187,6 +195,51 @@ class NoAvailableSourceError(Exception):
     """Raised when no data source is available for a given market."""
 
 
+#: Cache identity of an unadjusted series. The #1541 raw companions of the
+#: tencent / eastmoney / akshare loaders have always been cached under it, so a
+#: raw request reuses those entries and never reads an adjusted one.
+RAW_CACHE_FIELDS = ("raw",)
+
+
+def wants_raw(adjustment: str | None) -> bool:
+    """Read a loader's ``adjustment`` argument.
+
+    A loader that declares ``raw_markets`` accepts ``fetch(...,
+    adjustment="raw")``; ``None`` keeps its default caliber.
+
+    Args:
+        adjustment: ``None`` or ``"raw"``.
+
+    Returns:
+        True when unadjusted bars were requested.
+
+    Raises:
+        ValueError: Any other value, so an unimplemented caliber is never
+            silently served as the default one.
+    """
+    if adjustment is None:
+        return False
+    if adjustment == "raw":
+        return True
+    raise ValueError(f"unsupported adjustment request: {adjustment!r}")
+
+
+def stamp_raw(frame: pd.DataFrame | None) -> pd.DataFrame | None:
+    """Return a copy of an unadjusted frame that states its caliber.
+
+    Args:
+        frame: Bars the loader fetched with its unadjusted request parameter.
+
+    Returns:
+        A copy with ``attrs["adjustment"] = "raw"``, or ``None`` for no bars.
+    """
+    if frame is None or frame.empty:
+        return None
+    out = frame.copy()
+    out.attrs = {**frame.attrs, "adjustment": "raw"}
+    return out
+
+
 def validate_date_range(start_date: str, end_date: str) -> None:
     """Validate that start_date <= end_date.
 
@@ -288,7 +341,9 @@ def validate_ohlc(
         nonpositive = (open_ == 0) | (high == 0) | (low == 0) | (close == 0)
     else:
         nonpositive = (open_ <= 0) | (high <= 0) | (low <= 0) | (close <= 0)
-    invalid = structural | nonpositive
+    # Infinity can satisfy the ordering checks but cannot represent a price.
+    infinite = frame[list(required)].isin([float("inf"), float("-inf")]).any(axis=1)
+    invalid = structural | nonpositive | infinite
     n_invalid = int(invalid.sum())
     if n_invalid == 0:
         return frame

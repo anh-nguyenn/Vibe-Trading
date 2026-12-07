@@ -15,7 +15,7 @@
     "shannon": "ارزیابی سبد سهام (Shannon)"
   },
   "app": {
-    "version": "v0.1.19"
+    "version": "v0.1.20"
   },
   "charts": {
     "noPriceData": "هنوز داده قیمتی برای این نماد وجود ندارد",
@@ -43,7 +43,6 @@
       "scheduled": "یک کار پژوهشی را طبق زمان‌بندی تکرار کنید.",
       "runtime": "اتصال کارگزاران و وضعیت اجرای معاملات را بررسی کنید.",
       "settings": "مدل‌ها، منابع داده و اتصال کارگزاران را تنظیم کنید.",
-      "pixelOffice": "کارهای پژوهشی را برنامه‌ریزی و واگذار کنید. واگذاری باعث شروع اجرا نمی‌شود؛ رتبه‌ها فقط برچسب هستند و مجوز معامله نمی‌دهند.",
       "paperTrading": "معاملات روزانه را با سرمایهٔ مجازی آزمایش کنید. سفارشی به کارگزار ارسال نمی‌شود. نتایج شامل سود نقدی نیست و بازده کل را نشان نمی‌دهد.",
       "researchArtifacts": "تحلیل‌های مبتنی بر شواهد را میان نشست‌ها ذخیره و دوباره استفاده کنید.",
       "researchLab": "هزینه‌ها، پارامترهای ثابت خارج از نمونه، تعریف عوامل و شواهد ذخیره‌شده را بررسی کنید."
@@ -57,7 +56,6 @@
       "scheduled": "دستور پژوهش و تناوب اجرا را وارد و ذخیره کنید. زمان‌بند محلی باید برای اجرای کار فعال باشد؛ ارسال نیز به کانال تنظیم‌شده نیاز دارد.",
       "runtime": "ابتدا در تنظیمات یا سبد دارایی یک اتصال کارگزاری بسازید. عملیات قابل استفاده به قابلیت‌های کارگزار و مجوز شما بستگی دارد.",
       "settings": "برای شروع یک مدل تنظیم کنید. منابع داده یا اتصال کارگزاران را بر اساس نیاز اضافه کنید؛ پژوهش با داده‌های عمومی به حساب کارگزاری نیاز ندارد.",
-      "pixelOffice": "کارهای پژوهشی را برنامه‌ریزی و واگذار کنید. واگذاری باعث شروع اجرا نمی‌شود؛ رتبه‌ها فقط برچسب هستند و مجوز معامله نمی‌دهند.",
       "paperTrading": "فقط کندل‌های روزانهٔ تکمیل‌شده تسویه می‌شوند. راهبرد داده‌های روزهای قبل را می‌بیند و با قیمت پایانی روز اجرا معامله می‌کند. تا ۳۰ دقیقه پس از پایان عادی بازار صبر کنید؛ اجرای خودکار زمان‌بندی نمی‌شود.",
       "researchArtifacts": "تحلیل‌های قبلی را جستجو کنید، هر بازبینی را باز کنید یا با شواهد جدید یک بازبینی پیوندی بسازید. نتایج قبلی تغییر نمی‌کند.",
       "researchLab": "هزینه‌ها، پارامترهای ثابت خارج از نمونه، تعریف عوامل و شواهد ذخیره‌شده را بررسی کنید."
@@ -91,7 +89,6 @@
     "mainNavigation": "ناوبری اصلی",
     "about": "درباره",
     "sessionsLoadFailed": "گفتگوها بارگذاری نمی‌شوند.",
-    "pixelOffice": "دفتر پیکسلی",
     "paperTrading": "معاملهٔ آزمایشی",
     "researchArtifacts": "خروجی‌های پژوهش",
     "researchLab": "آزمایشگاه پژوهش"
@@ -1146,6 +1143,7 @@
         "ca_equity": "سهام کانادا",
         "taiwan_equity": "سهام تایوان",
         "vietnam_equity": "سهام ویتنام",
+        "europe_equity": "سهام اروپا",
         "ar_equity": "سهام آرژانتین",
         "br_equity": "سهام برزیل",
         "uk_equity": "سهام بریتانیا",
@@ -1199,6 +1197,20 @@
     "reasoningStrength": "عمق استدلال",
     "unknownProvider": "ارائه‌دهنده ناشناخته",
     "unknownModel": "مدل ناشناخته",
+    "sessionModel": "Session model",
+    "inheritedModel": "Inherited",
+    "changeModel": "Change model",
+    "provider": "Provider",
+    "model": "Model",
+    "useInheritedModel": "Use inherited model",
+    "modelUpdated": "Session model updated",
+    "modelUpdateFailed": "Failed to update session model",
+    "compactContext": "Compact context",
+    "contextCompacted": "Context compacted",
+    "compactFailed": "Failed to compact context",
+    "forkFromHere": "Fork from here",
+    "sessionForked": "Session forked",
+    "forkFailed": "Failed to fork session",
     "connectionLostReconnect": "اتصال قطع شد، در حال اتصال دوباره…",
     "connectionRestored": "اتصال برقرار شد",
     "agentWorking": "شروع به کار…",
@@ -1218,6 +1230,8 @@
     "describeGoal": "هدف پژوهشی پیوست‌شده به این نشست را توصیف کنید",
     "placeholder": "مثلاً آزمون یک استراتژی ساده میانگین متحرک روی 000001.SZ در سال ۲۰۲۴",
     "send": "ارسال پیام",
+    "answerPlaceholder": "پاسخ را وارد کنید",
+    "toolResultImageAlt": "نتیجه ابزار",
     "messageInputLabel": "پیام به ایجنت",
     "inputHint": "Enter برای ارسال · Shift+Enter برای خط جدید",
     "editGoalObjectiveLabel": "ویرایش هدف پژوهشی",
@@ -1284,7 +1298,10 @@
       "failed": "ناموفق",
       "steps": "{{count}} گام",
       "continue": "ادامه",
-      "reattach": "اتصال دوباره"
+      "reattach": "اتصال دوباره",
+      "interrupted": "قطع شد — سرور پیش از پایان این نوبت دوباره راه‌اندازی شد",
+      "interruptedStep": "پیش از پایان قطع شد",
+      "partial": "هنگام توقف نوبت قطع شد"
     },
     "resumeConnector": "ازسرگیری کانکتور",
     "resumeConnectorTitle": "کلید قطع را پاک کنید و فعالیت کانکتور را دوباره فعال کنید",
@@ -1292,6 +1309,20 @@
     "failedToResumeConnector": "ازسرگیری کانکتور ناموفق بود.",
     "tokenUsage": {
       "live": "توکن"
+    },
+    "turnFailed": "اجرا ناموفق بود",
+    "notice": {
+      "compaction": "گفت‌وگوی قبلی خلاصه شد"
+    },
+    "queue": {
+      "placeholder": "پیامی اضافه کنید — پس از مرحلهٔ فعلی اضافه می‌شود",
+      "label": "پیام‌های در صف",
+      "queued": "در صف",
+      "delivering": "در حال پیوستن به گفت‌وگو…",
+      "discard": "حذف پیام در صف",
+      "discardFailed": "این پیام در حال پیوستن به گفت‌وگو است",
+      "failed": "قرار دادن پیام در صف ممکن نشد",
+      "send": "افزودن به صف"
     }
   },
   "runDetail": {
@@ -1487,6 +1518,7 @@
         "uk_equity": "سهام بریتانیا",
         "taiwan_equity": "سهام تایوان",
         "vietnam_equity": "سهام ویتنام",
+        "europe_equity": "سهام اروپا",
         "other": "سایر"
       }
     },
@@ -1546,11 +1578,8 @@
     "volatility": "نوسان",
     "winRate": "نرخ برد",
     "profitFactor": "فاکتور سود",
-    "avgWin": "میانگین سود",
-    "avgLoss": "میانگین زیان",
     "trades": "معاملات",
     "maxConsecLosses": "حداکثر زیان‌های پیاپی",
-    "exposureTime": "زمان در معرض",
     "avgHoldingPeriod": "میانگین دوره نگهداری",
     "better": "بهتر",
     "worse": "بدتر",
@@ -1766,7 +1795,10 @@
       "entry_cost_return": "هزینه ورود / ارزش اسمی سهام",
       "higher": "بالاتر",
       "lower": "پایین‌تر",
-      "equal": "برابر"
+      "equal": "برابر",
+      "scenarioBasis": "هر دو راهبرد از درخواست تکمیل‌شده و شبکه مشترک قیمت × نوسان استفاده می‌کنند. اختلاف، راهبرد منهای مبنا و صرفاً توصیفی است.",
+      "deltaGrid": "اختلاف سود و زیان",
+      "gridCapped": "شبکه‌های مقایسه حداکثر از {{count}} نقطه قیمت استفاده می‌کنند."
     }
   },
   "alphaZoo": {
@@ -1834,6 +1866,7 @@
     "rankBy": "رتبه‌بندی بر اساس",
     "pickAtLeast2": "حداقل ۲ آلفا انتخاب کنید.",
     "enterAtLeast2": "برای مقایسه حداقل ۲ شناسه آلفای متمایز وارد کنید.",
+    "universeNotOffered": "سرور جهان {{universe}} را ارائه نمی‌دهد. جهان دیگری انتخاب کنید.",
     "winner": "برنده",
     "compared": "مقایسه‌شده",
     "rankedBy": "رتبه‌بندی‌شده بر اساس",
@@ -1868,6 +1901,7 @@
     "universeOption": {
       "csi300": "CSI 300 (سهام A چین)",
       "sp500": "S&P 500 (آمریکا)",
+      "nifty100": "NIFTY 100 (هند)",
       "btc-usdt": "BTC-USDT (رمزارز)",
       "equity_cn": "سهام A چین",
       "equity_us": "سهام آمریکا",
@@ -1905,7 +1939,6 @@
     "selectAlphaForCompare": "انتخاب {{id}} برای مقایسه",
     "failedToLoadAlpha": "بارگذاری آلفا ناموفق بود",
     "failedToStartBench": "شروع بنچ ناموفق بود",
-    "singleAssetHint": "{{message}} برای IC مقطعی معنادار `sp500` یا `csi300` را امتحان کنید.",
     "benchStreamError": "خطای جریان بنچ",
     "job": "کار {{id}}…",
     "compareStreamError": "خطای جریان مقایسه",
@@ -2134,6 +2167,7 @@
     "presets": {
       "investment_committee": "بررسی کمیته سرمایه‌گذاری",
       "quant_strategy_desk": "میز استراتژی کمّی",
+      "research": "پژوهش",
       "value_investing_committee": "کمیته سرمایه‌گذاری ارزشی"
     }
   },
@@ -2545,7 +2579,7 @@
     "ready_tushare_ready": "Tushare تنظیم شده است. CSI 300 به مجوز داده روزانه، ضریب تعدیل و اعضای تاریخی نیز نیاز دارد.",
     "ready_tushare_token_missing": "CSI 300 به توکن Tushare و مجوز داده نیاز دارد. آن را در تنظیمات وارد کنید یا از S&P 500 استفاده کنید.",
     "ready_tushare_dependency_missing": "وابستگی Tushare را نصب کنید یا از S&P 500 استفاده کنید.",
-    "ready_single_asset": "BTC-USDT یک دارایی است؛ IC مقطعی به مجموعه‌ای از سهام نیاز دارد. CSI 300 یا S&P 500 را انتخاب کنید.",
+    "ready_single_asset": "{{universe}} یک دارایی است؛ IC مقطعی به مجموعه‌ای از سهام نیاز دارد. یکی از مجموعه‌های سهام را انتخاب کنید.",
     "stage_loading_data": "در حال بارگذاری مجموعه سهام و تاریخچه قیمت…",
     "stage_preparing_returns": "در حال آماده‌سازی بازده‌های آتی…",
     "stage_computing": "در حال محاسبه امتیاز عامل‌ها…",
@@ -2597,41 +2631,6 @@
     "preview": "آزمون موفق: {{preview}}",
     "error": "آزمون ارائه‌دهنده ناموفق: {{error}}",
     "waiting": "پاسخ ارائه‌دهنده بیشتر از معمول طول کشیده است ({{seconds}} ثانیه). درخواست تا پایان مهلت سرور ادامه می‌یابد."
-  },
-  "pixelOffice": {
-    "title": "دفتر پیکسلی",
-    "description": "کارهای پژوهشی را برنامه‌ریزی و واگذار کنید. واگذاری باعث شروع اجرا نمی‌شود؛ رتبه‌ها فقط برچسب هستند و مجوز معامله نمی‌دهند.",
-    "refresh": "تازه‌سازی",
-    "loading": "در حال بارگذاری دفتر…",
-    "unavailable": "دفتر در دسترس نیست. دوباره تازه‌سازی کنید.",
-    "floor": "فضای دفتر",
-    "taskCount": "کارهای باز: {{count}}",
-    "board": "تابلوی کارها",
-    "empty": "هنوز کاری وجود ندارد.",
-    "assignee": "مسئول",
-    "unassigned": "واگذار نشده",
-    "result": "نتیجه انجام کار",
-    "complete": "ثبت تکمیل",
-    "create": "ایجاد کار",
-    "taskTitle": "عنوان کار",
-    "instructions": "دستورالعمل",
-    "priority": "اولویت",
-    "ranksTitle": "رتبه‌های سازمانی",
-    "priorities": {
-      "low": "کم",
-      "normal": "عادی",
-      "high": "زیاد"
-    },
-    "statuses": {
-      "queued": "در انتظار",
-      "assigned": "واگذار شده",
-      "completed": "تکمیل شده"
-    },
-    "ranks": {
-      "Operator": "عضو",
-      "Senior": "عضو ارشد",
-      "Lead": "سرپرست"
-    }
   },
   "runnerBudget": {
     "unavailable": "وضعیت هزینه مدل در دسترس نیست.",
@@ -2784,6 +2783,8 @@
     "failed": "ناموفق",
     "report": "گزارش پژوهش",
     "download": "دریافت JSON",
+    "downloadOosCsv": "CSV ارزش پرتفوی خارج از نمونه",
+    "downloadFoldsCsv": "CSV حسابرسی فولدها",
     "scenario": "سناریو",
     "return": "بازده",
     "drawdown": "افت سرمایه",

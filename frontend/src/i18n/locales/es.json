@@ -15,7 +15,7 @@
     "shannon": "Diagnóstico de cartera (Shannon)"
   },
   "app": {
-    "version": "v0.1.19"
+    "version": "v0.1.20"
   },
   "charts": {
     "noPriceData": "Aún no hay datos de precio para este símbolo",
@@ -43,7 +43,6 @@
       "scheduled": "Repite una investigación según un horario.",
       "runtime": "Comprueba conexiones de brókeres y el estado de ejecución de operaciones.",
       "settings": "Configura modelos, fuentes de datos y conexiones de brókeres.",
-      "pixelOffice": "Planifica y asigna tareas de investigación. La asignación no inicia la ejecución; los rangos son etiquetas y no conceden permisos de negociación.",
       "paperTrading": "Prueba operaciones diarias con fondos ficticios. No se envían órdenes al bróker. Los resultados excluyen dividendos en efectivo y no representan la rentabilidad total.",
       "researchArtifacts": "Guarda y reutiliza análisis respaldados por evidencia entre sesiones.",
       "researchLab": "Compruebe costes, parámetros fijados fuera de muestra, fórmulas de factores y evidencias guardadas."
@@ -57,7 +56,6 @@
       "scheduled": "Introduce la instrucción de investigación, elige la frecuencia y guarda. El programador local debe estar activado para ejecutar tareas; el envío requiere un canal configurado.",
       "runtime": "Primero configura una conexión de bróker en Ajustes o Cartera. Las operaciones disponibles dependen de sus capacidades y de tu autorización.",
       "settings": "Configura un modelo para empezar. Añade datos o conexiones de brókeres según lo necesites; investigar datos públicos de mercado no requiere una cuenta de bróker.",
-      "pixelOffice": "Planifica y asigna tareas de investigación. La asignación no inicia la ejecución; los rangos son etiquetas y no conceden permisos de negociación.",
       "paperTrading": "Solo se liquidan velas diarias completas. Las estrategias leen días anteriores y ejecutan al cierre del día indicado. Espera 30 minutos tras el cierre habitual; no se programa ejecución automática.",
       "researchArtifacts": "Busca análisis anteriores, abre cualquier revisión o crea una revisión vinculada con nueva evidencia. Las conclusiones anteriores no cambian.",
       "researchLab": "Compruebe costes, parámetros fijados fuera de muestra, fórmulas de factores y evidencias guardadas."
@@ -91,7 +89,6 @@
     "mainNavigation": "Navegación principal",
     "about": "Acerca de",
     "sessionsLoadFailed": "No se pueden cargar las conversaciones.",
-    "pixelOffice": "Oficina de píxeles",
     "paperTrading": "Trading simulado",
     "researchArtifacts": "Artefactos de investigación",
     "researchLab": "Laboratorio de investigación"
@@ -1146,6 +1143,7 @@
         "ca_equity": "Acciones de Canadá",
         "taiwan_equity": "Acciones de Taiwán",
         "vietnam_equity": "Acciones de Vietnam",
+        "europe_equity": "Acciones europeas",
         "ar_equity": "Acciones de Argentina",
         "br_equity": "Acciones de Brasil",
         "uk_equity": "Acciones del Reino Unido",
@@ -1199,6 +1197,20 @@
     "reasoningStrength": "Esfuerzo de razonamiento",
     "unknownProvider": "Proveedor desconocido",
     "unknownModel": "Modelo desconocido",
+    "sessionModel": "Session model",
+    "inheritedModel": "Inherited",
+    "changeModel": "Change model",
+    "provider": "Provider",
+    "model": "Model",
+    "useInheritedModel": "Use inherited model",
+    "modelUpdated": "Session model updated",
+    "modelUpdateFailed": "Failed to update session model",
+    "compactContext": "Compact context",
+    "contextCompacted": "Context compacted",
+    "compactFailed": "Failed to compact context",
+    "forkFromHere": "Fork from here",
+    "sessionForked": "Session forked",
+    "forkFailed": "Failed to fork session",
     "connectionLostReconnect": "Conexión perdida, reconectando…",
     "connectionRestored": "Conexión restaurada",
     "agentWorking": "Poniéndose a trabajar…",
@@ -1218,6 +1230,8 @@
     "describeGoal": "Describe el objetivo de investigación a asociar con esta sesión",
     "placeholder": "ej. Probar una estrategia simple de media móvil en 000001.SZ durante 2024",
     "send": "Enviar mensaje",
+    "answerPlaceholder": "Escribe una respuesta",
+    "toolResultImageAlt": "Resultado de la herramienta",
     "messageInputLabel": "Mensaje para el agente",
     "inputHint": "Enter para enviar · Shift+Enter para nueva línea",
     "editGoalObjectiveLabel": "Editar objetivo de la meta de investigación",
@@ -1284,7 +1298,10 @@
       "failed": "Falló",
       "steps": "{{count}} pasos",
       "continue": "Continuar",
-      "reattach": "Reconectar"
+      "reattach": "Reconectar",
+      "interrupted": "Interrumpido: el servidor se reinició antes de que terminara este turno",
+      "interruptedStep": "Interrumpido antes de terminar",
+      "partial": "Cortado al detenerse el turno"
     },
     "resumeConnector": "Reanudar conector",
     "resumeConnectorTitle": "Desactivar el interruptor de emergencia y reanudar la actividad del conector",
@@ -1292,6 +1309,20 @@
     "failedToResumeConnector": "Error al reanudar el conector.",
     "tokenUsage": {
       "live": "tokens"
+    },
+    "turnFailed": "La ejecución falló",
+    "notice": {
+      "compaction": "La conversación anterior se resumió"
+    },
+    "queue": {
+      "placeholder": "Añade un mensaje: se une después del paso actual",
+      "label": "Mensajes en cola",
+      "queued": "En cola",
+      "delivering": "Uniéndose a la conversación…",
+      "discard": "Quitar mensaje en cola",
+      "discardFailed": "Este mensaje ya se está uniendo a la conversación",
+      "failed": "No se pudo poner el mensaje en cola",
+      "send": "Poner en cola"
     }
   },
   "runDetail": {
@@ -1487,6 +1518,7 @@
         "uk_equity": "Renta variable Reino Unido",
         "taiwan_equity": "Acciones de Taiwán",
         "vietnam_equity": "Renta variable Vietnam",
+        "europe_equity": "Acciones europeas",
         "other": "Otros"
       }
     },
@@ -1546,11 +1578,8 @@
     "volatility": "Volatilidad",
     "winRate": "Tasa de aciertos",
     "profitFactor": "Factor de ganancia",
-    "avgWin": "Ganancia promedio",
-    "avgLoss": "Pérdida promedio",
     "trades": "Operaciones",
     "maxConsecLosses": "Máx. pérdidas consecutivas",
-    "exposureTime": "Tiempo de exposición",
     "avgHoldingPeriod": "Período de tenencia promedio",
     "better": "Mejor",
     "worse": "Peor",
@@ -1766,7 +1795,10 @@
       "entry_cost_return": "Coste de entrada / nominal de acciones",
       "higher": "Mayor",
       "lower": "Menor",
-      "equal": "Igual"
+      "equal": "Igual",
+      "scenarioBasis": "Ambas estrategias usan la solicitud completada y una cuadrícula compartida de precio × volatilidad. La diferencia es estrategia menos base, solo descriptiva.",
+      "deltaGrid": "Diferencia de P&L",
+      "gridCapped": "Las cuadrículas comparativas usan como máximo {{count}} puntos de precio."
     }
   },
   "alphaZoo": {
@@ -1834,6 +1866,7 @@
     "rankBy": "Clasificar por",
     "pickAtLeast2": "Elige al menos 2 alphas.",
     "enterAtLeast2": "Ingresa al menos 2 IDs de alpha distintos para comparar.",
+    "universeNotOffered": "El servidor no ofrece el universo {{universe}}. Elige otro.",
     "winner": "Ganador",
     "compared": "comparados",
     "rankedBy": "clasificado por",
@@ -1868,6 +1901,7 @@
     "universeOption": {
       "csi300": "CSI 300 (China A)",
       "sp500": "S&P 500 (EE. UU.)",
+      "nifty100": "NIFTY 100 (India)",
       "btc-usdt": "BTC-USDT (Cripto)",
       "equity_cn": "Acciones A de China",
       "equity_us": "Acciones de EE. UU.",
@@ -1905,7 +1939,6 @@
     "selectAlphaForCompare": "Seleccionar {{id}} para comparar",
     "failedToLoadAlpha": "Error al cargar el alpha",
     "failedToStartBench": "Error al iniciar el benchmark",
-    "singleAssetHint": "{{message}} Prueba `sp500` o `csi300` para un IC transversal significativo.",
     "benchStreamError": "Error en el flujo de benchmark",
     "job": "Tarea {{id}}…",
     "compareStreamError": "Error en el flujo de comparación",
@@ -2134,6 +2167,7 @@
     "presets": {
       "investment_committee": "Comité de revisión de inversión",
       "quant_strategy_desk": "Mesa de estrategias cuantitativas",
+      "research": "Investigación",
       "value_investing_committee": "Comité de inversión en valor"
     }
   },
@@ -2545,7 +2579,7 @@
     "ready_tushare_ready": "Tushare configurado. CSI 300 también necesita permisos de precios diarios, ajustes y componentes históricos.",
     "ready_tushare_token_missing": "CSI 300 necesita un token de Tushare y permisos de datos. Configúralos o elige S&P 500.",
     "ready_tushare_dependency_missing": "Instala Tushare o elige S&P 500.",
-    "ready_single_asset": "BTC-USDT es un solo activo; el IC transversal necesita un universo de acciones. Elige CSI 300 o S&P 500.",
+    "ready_single_asset": "{{universe}} es un solo activo; el IC transversal necesita un universo de acciones. Elige un universo de acciones.",
     "stage_loading_data": "Cargando universo e historial de precios…",
     "stage_preparing_returns": "Preparando rentabilidades futuras…",
     "stage_computing": "Calculando puntuaciones de factores…",
@@ -2597,41 +2631,6 @@
     "preview": "Prueba superada: {{preview}}",
     "error": "La prueba del proveedor falló: {{error}}",
     "waiting": "El proveedor tarda más de lo habitual ({{seconds}} s). La solicitud continuará hasta que venza el tiempo de espera del servidor."
-  },
-  "pixelOffice": {
-    "title": "Oficina de píxeles",
-    "description": "Planifica y asigna tareas de investigación. La asignación no inicia la ejecución; los rangos son etiquetas y no conceden permisos de negociación.",
-    "refresh": "Actualizar",
-    "loading": "Cargando oficina…",
-    "unavailable": "Oficina no disponible. Intenta actualizar.",
-    "floor": "Área de oficinas",
-    "taskCount": "Tareas pendientes: {{count}}",
-    "board": "Tablero de tareas",
-    "empty": "Todavía no hay tareas.",
-    "assignee": "Responsable",
-    "unassigned": "Sin asignar",
-    "result": "Resultado de la tarea",
-    "complete": "Registrar finalización",
-    "create": "Crear tarea",
-    "taskTitle": "Título de la tarea",
-    "instructions": "Instrucciones",
-    "priority": "Prioridad",
-    "ranksTitle": "Rangos organizativos",
-    "priorities": {
-      "low": "Baja",
-      "normal": "Normal",
-      "high": "Alta"
-    },
-    "statuses": {
-      "queued": "En espera",
-      "assigned": "Asignada",
-      "completed": "Completada"
-    },
-    "ranks": {
-      "Operator": "Miembro",
-      "Senior": "Sénior",
-      "Lead": "Responsable"
-    }
   },
   "runnerBudget": {
     "unavailable": "No se puede leer el gasto del modelo.",
@@ -2784,6 +2783,8 @@
     "failed": "Falló",
     "report": "Informe de investigación",
     "download": "Descargar JSON",
+    "downloadOosCsv": "CSV de patrimonio fuera de muestra",
+    "downloadFoldsCsv": "CSV de auditoría de pliegues",
     "scenario": "Escenario",
     "return": "Rentabilidad",
     "drawdown": "Caída máxima",

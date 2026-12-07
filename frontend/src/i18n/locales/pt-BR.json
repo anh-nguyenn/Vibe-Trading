@@ -15,7 +15,7 @@
     "shannon": "Diagnóstico de carteira (Shannon)"
   },
   "app": {
-    "version": "v0.1.19"
+    "version": "v0.1.20"
   },
   "charts": {
     "noPriceData": "Ainda não há dados de preço para este símbolo",
@@ -43,7 +43,6 @@
       "scheduled": "Repita uma pesquisa em horários definidos.",
       "runtime": "Confira conexões de corretoras e o estado de execução das operações.",
       "settings": "Configure modelos, fontes de dados e conexões de corretoras.",
-      "pixelOffice": "Planeje e atribua tarefas de pesquisa. A atribuição não inicia a execução; os cargos são rótulos e não concedem permissões de negociação.",
       "paperTrading": "Teste operações diárias com recursos fictícios. Nenhuma ordem é enviada à corretora. Os resultados excluem dividendos em dinheiro e não representam retorno total.",
       "researchArtifacts": "Salve e reutilize análises baseadas em evidências entre sessões.",
       "researchLab": "Verifique custos, parâmetros fixados fora da amostra, fórmulas de fatores e evidências salvas."
@@ -57,7 +56,6 @@
       "scheduled": "Informe a instrução de pesquisa, escolha a frequência e salve. O agendador local deve estar habilitado para executar tarefas; a entrega também requer um canal configurado.",
       "runtime": "Primeiro configure uma conexão de corretora em Configurações ou Carteira. As operações disponíveis dependem dos recursos da corretora e da sua autorização.",
       "settings": "Configure um modelo para começar. Adicione dados ou conexões de corretoras conforme necessário; pesquisas com dados públicos de mercado não exigem conta em corretora.",
-      "pixelOffice": "Planeje e atribua tarefas de pesquisa. A atribuição não inicia a execução; os cargos são rótulos e não concedem permissões de negociação.",
       "paperTrading": "Somente candles diários completos são liquidados. As estratégias leem dias anteriores e executam no fechamento do dia indicado. Aguarde 30 minutos após o fechamento regular; nenhuma execução automática é agendada.",
       "researchArtifacts": "Pesquise análises anteriores, abra qualquer revisão ou crie uma revisão vinculada com novas evidências. Conclusões antigas permanecem inalteradas.",
       "researchLab": "Verifique custos, parâmetros fixados fora da amostra, fórmulas de fatores e evidências salvas."
@@ -91,7 +89,6 @@
     "mainNavigation": "Navegação principal",
     "about": "Sobre",
     "sessionsLoadFailed": "Não foi possível carregar as conversas.",
-    "pixelOffice": "Escritório pixel",
     "paperTrading": "Negociação simulada",
     "researchArtifacts": "Artefatos de pesquisa",
     "researchLab": "Laboratório de pesquisa"
@@ -1146,6 +1143,7 @@
         "ca_equity": "Ações do Canadá",
         "taiwan_equity": "Ações de Taiwan",
         "vietnam_equity": "Ações do Vietnã",
+        "europe_equity": "Ações europeias",
         "ar_equity": "Ações da Argentina",
         "br_equity": "Ações do Brasil (B3)",
         "uk_equity": "Ações do Reino Unido",
@@ -1199,6 +1197,20 @@
     "reasoningStrength": "Esforço de raciocínio",
     "unknownProvider": "Provedor desconhecido",
     "unknownModel": "Modelo desconhecido",
+    "sessionModel": "Session model",
+    "inheritedModel": "Inherited",
+    "changeModel": "Change model",
+    "provider": "Provider",
+    "model": "Model",
+    "useInheritedModel": "Use inherited model",
+    "modelUpdated": "Session model updated",
+    "modelUpdateFailed": "Failed to update session model",
+    "compactContext": "Compact context",
+    "contextCompacted": "Context compacted",
+    "compactFailed": "Failed to compact context",
+    "forkFromHere": "Fork from here",
+    "sessionForked": "Session forked",
+    "forkFailed": "Failed to fork session",
     "connectionLostReconnect": "Conexão perdida, reconectando…",
     "connectionRestored": "Conexão restaurada",
     "agentWorking": "Começando a trabalhar…",
@@ -1218,6 +1230,8 @@
     "describeGoal": "Descreva o objetivo da pesquisa a ser anexado a esta sessão",
     "placeholder": "por exemplo Teste uma estratégia simples de média móvel em 000001.SZ ao longo de 2024",
     "send": "Enviar mensagem",
+    "answerPlaceholder": "Digite uma resposta",
+    "toolResultImageAlt": "Resultado da ferramenta",
     "messageInputLabel": "Mensagem para o agente",
     "inputHint": "Enter para enviar · Shift+Enter para uma nova linha",
     "editGoalObjectiveLabel": "Editar objetivo da meta de pesquisa",
@@ -1284,7 +1298,10 @@
       "failed": "Falha",
       "steps": "Etapas {{count}}",
       "continue": "Continuar",
-      "reattach": "Anexe novamente"
+      "reattach": "Anexe novamente",
+      "interrupted": "Interrompido — o servidor reiniciou antes de esta rodada terminar",
+      "interruptedStep": "Interrompido antes de terminar",
+      "partial": "Cortado quando a rodada parou"
     },
     "resumeConnector": "Retomar conector",
     "resumeConnectorTitle": "Limpe o kill switch e reative a atividade do conector",
@@ -1292,6 +1309,20 @@
     "failedToResumeConnector": "Falha ao retomar o conector.",
     "tokenUsage": {
       "live": "tokens"
+    },
+    "turnFailed": "A execução falhou",
+    "notice": {
+      "compaction": "A conversa anterior foi resumida"
+    },
+    "queue": {
+      "placeholder": "Adicione uma mensagem — ela entra após a etapa atual",
+      "label": "Mensagens na fila",
+      "queued": "Na fila",
+      "delivering": "Entrando na conversa…",
+      "discard": "Remover mensagem da fila",
+      "discardFailed": "Esta mensagem já está entrando na conversa",
+      "failed": "Não foi possível colocar a mensagem na fila",
+      "send": "Colocar na fila"
     }
   },
   "runDetail": {
@@ -1487,6 +1518,7 @@
         "uk_equity": "Ações do Reino Unido",
         "taiwan_equity": "Ações de Taiwan",
         "vietnam_equity": "Ações do Vietnã",
+        "europe_equity": "Ações europeias",
         "other": "Outro"
       }
     },
@@ -1546,11 +1578,8 @@
     "volatility": "Volatilidade",
     "winRate": "Taxa de acerto",
     "profitFactor": "Fator de lucro",
-    "avgWin": "Vitória média",
-    "avgLoss": "Perda média",
     "trades": "Operações",
     "maxConsecLosses": "Máx. de perdas consecutivas",
-    "exposureTime": "Tempo de exposição",
     "avgHoldingPeriod": "Período médio de retenção",
     "better": "Melhor",
     "worse": "Pior",
@@ -1766,7 +1795,10 @@
       "entry_cost_return": "Custo de entrada / nocional das ações",
       "higher": "Maior",
       "lower": "Menor",
-      "equal": "Igual"
+      "equal": "Igual",
+      "scenarioBasis": "Ambas as estratégias usam a solicitação concluída e a mesma grade de preço × volatilidade. O delta é estratégia menos base, apenas descritivo.",
+      "deltaGrid": "Diferença de P&L",
+      "gridCapped": "As grades de comparação usam no máximo {{count}} pontos de preço."
     }
   },
   "alphaZoo": {
@@ -1834,6 +1866,7 @@
     "rankBy": "Classificar por",
     "pickAtLeast2": "Escolha pelo menos 2 alfas.",
     "enterAtLeast2": "Insira pelo menos dois IDs alfa distintos para comparar.",
+    "universeNotOffered": "O servidor não oferece o universo {{universe}}. Escolha outro.",
     "winner": "Vencedor",
     "compared": "comparado",
     "rankedBy": "classificado por",
@@ -1868,6 +1901,7 @@
     "universeOption": {
       "csi300": "CSI 300 (China A)",
       "sp500": "S&P 500 (EUA)",
+      "nifty100": "NIFTY 100 (Índia)",
       "btc-usdt": "BTC-USDT (criptomoeda)",
       "equity_cn": "Ações A da China",
       "equity_us": "Ações dos EUA",
@@ -1905,7 +1939,6 @@
     "selectAlphaForCompare": "Selecione {{id}} para comparar",
     "failedToLoadAlpha": "Falha ao carregar alfa",
     "failedToStartBench": "Não foi possível iniciar o benchmark",
-    "singleAssetHint": "{{message}} Experimente `sp500` ou `csi300` para obter um IC transversal significativo.",
     "benchStreamError": "Erro no stream do benchmark",
     "job": "Tarefa {{id}}…",
     "compareStreamError": "Comparar erro de fluxo",
@@ -2134,6 +2167,7 @@
     "presets": {
       "investment_committee": "Revisão do Comitê de Investimentos",
       "quant_strategy_desk": "Mesa de Estratégia Quant",
+      "research": "Pesquisa",
       "value_investing_committee": "Comitê de Investimento em Valor"
     }
   },
@@ -2545,7 +2579,7 @@
     "ready_tushare_ready": "Tushare configurado. CSI 300 também precisa de permissões para preços diários, ajustes e composição histórica.",
     "ready_tushare_token_missing": "CSI 300 precisa de token Tushare e permissões de dados. Configure-os ou escolha S&P 500.",
     "ready_tushare_dependency_missing": "Instale Tushare ou escolha S&P 500.",
-    "ready_single_asset": "BTC-USDT é um único ativo; IC transversal exige um universo de ações. Escolha CSI 300 ou S&P 500.",
+    "ready_single_asset": "{{universe}} é um único ativo; IC transversal exige um universo de ações. Escolha um universo de ações.",
     "stage_loading_data": "Carregando universo e histórico de preços…",
     "stage_preparing_returns": "Preparando retornos futuros…",
     "stage_computing": "Calculando pontuações de fatores…",
@@ -2597,41 +2631,6 @@
     "preview": "Teste aprovado: {{preview}}",
     "error": "Falha no teste do provedor: {{error}}",
     "waiting": "O provedor está demorando mais que o normal ({{seconds}} s). A solicitação continuará até o tempo limite do servidor."
-  },
-  "pixelOffice": {
-    "title": "Escritório pixel",
-    "description": "Planeje e atribua tarefas de pesquisa. A atribuição não inicia a execução; os cargos são rótulos e não concedem permissões de negociação.",
-    "refresh": "Atualizar",
-    "loading": "Carregando escritório…",
-    "unavailable": "Escritório indisponível. Tente atualizar.",
-    "floor": "Área do escritório",
-    "taskCount": "Tarefas pendentes: {{count}}",
-    "board": "Quadro de tarefas",
-    "empty": "Ainda não há tarefas.",
-    "assignee": "Responsável",
-    "unassigned": "Sem responsável",
-    "result": "Resultado da conclusão",
-    "complete": "Registrar conclusão",
-    "create": "Criar tarefa",
-    "taskTitle": "Título da tarefa",
-    "instructions": "Instruções",
-    "priority": "Prioridade",
-    "ranksTitle": "Cargos organizacionais",
-    "priorities": {
-      "low": "Baixa",
-      "normal": "Normal",
-      "high": "Alta"
-    },
-    "statuses": {
-      "queued": "Na fila",
-      "assigned": "Atribuída",
-      "completed": "Concluída"
-    },
-    "ranks": {
-      "Operator": "Membro",
-      "Senior": "Sênior",
-      "Lead": "Líder"
-    }
   },
   "runnerBudget": {
     "unavailable": "Estado de custos do modelo indisponível.",
@@ -2784,6 +2783,8 @@
     "failed": "Falhou",
     "report": "Relatório de pesquisa",
     "download": "Baixar JSON",
+    "downloadOosCsv": "CSV do patrimônio fora da amostra",
+    "downloadFoldsCsv": "CSV de auditoria de folds",
     "scenario": "Cenário",
     "return": "Retorno",
     "drawdown": "Rebaixamento",

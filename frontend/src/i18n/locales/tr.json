@@ -15,7 +15,7 @@
     "shannon": "Portföy analizi (Shannon)"
   },
   "app": {
-    "version": "v0.1.19"
+    "version": "v0.1.20"
   },
   "charts": {
     "noPriceData": "Bu sembol için henüz fiyat verisi yok",
@@ -51,7 +51,6 @@
     "mainNavigation": "Ana gezinme",
     "about": "Hakkında",
     "sessionsLoadFailed": "Konuşmalar yüklenemiyor.",
-    "pixelOffice": "Piksel Ofis",
     "paperTrading": "Sanal işlem",
     "researchArtifacts": "Araştırma çıktıları",
     "researchLab": "Araştırma laboratuvarı"
@@ -1104,6 +1103,7 @@
         "ca_equity": "Kanada hisseleri",
         "taiwan_equity": "Tayvan Hisseleri",
         "vietnam_equity": "Vietnam hisseleri",
+        "europe_equity": "Avrupa hisseleri",
         "crypto": "Kripto",
         "futures": "Vadeli işlemler",
         "fund": "Fonlar",
@@ -1159,6 +1159,20 @@
     "reasoningStrength": "Akıl yürütme düzeyi",
     "unknownProvider": "Bilinmeyen sağlayıcı",
     "unknownModel": "Bilinmeyen model",
+    "sessionModel": "Oturum modeli",
+    "inheritedModel": "Devralınan",
+    "changeModel": "Modeli değiştir",
+    "provider": "Sağlayıcı",
+    "model": "Model seçimi",
+    "useInheritedModel": "Devralınan modeli kullan",
+    "modelUpdated": "Oturum modeli güncellendi",
+    "modelUpdateFailed": "Oturum modeli güncellenemedi",
+    "compactContext": "Bağlamı sıkıştır",
+    "contextCompacted": "Bağlam sıkıştırıldı",
+    "compactFailed": "Bağlam sıkıştırılamadı",
+    "forkFromHere": "Buradan çatalla",
+    "sessionForked": "Oturum çatallandı",
+    "forkFailed": "Oturum çatallanamadı",
     "connectionLostReconnect": "Bağlantı kesildi, yeniden bağlanıyor…",
     "connectionRestored": "Bağlantı yeniden kuruldu",
     "agentWorking": "Çalışmaya başlıyorum…",
@@ -1178,6 +1192,8 @@
     "describeGoal": "Bu oturuma eklenecek araştırma hedefini açıklayın",
     "placeholder": "Örn. 000001.SZ üzerinde 2024 yılı için basit hareketli ortalama stratejisini test et",
     "send": "Mesaj gönder",
+    "answerPlaceholder": "Yanıt yazın",
+    "toolResultImageAlt": "Araç sonucu",
     "messageInputLabel": "Aracıya mesaj",
     "inputHint": "Göndermek için Enter · Yeni satır için Shift+Enter",
     "editGoalObjectiveLabel": "Araştırma hedefini düzenle",
@@ -1243,7 +1259,10 @@
       "failed": "Başarısız",
       "steps": "{{count}} adım",
       "continue": "Devam et",
-      "reattach": "Yeniden bağlan"
+      "reattach": "Yeniden bağlan",
+      "interrupted": "Kesildi — bu tur bitmeden sunucu yeniden başlatıldı",
+      "interruptedStep": "Bitmeden kesildi",
+      "partial": "Tur durdurulurken kesildi"
     },
     "resumeConnector": "Bağlantıyı sürdür",
     "resumeConnectorTitle": "Acil durdurmayı kaldır ve bağlantı faaliyetlerini yeniden etkinleştir",
@@ -1252,6 +1271,20 @@
     "messageTooLong": "Mesaj, ekler ve ekip talimatlarıyla birlikte {{limit}} karakteri aşıyor. Göndermeden önce kısaltın.",
     "tokenUsage": {
       "live": "belirteç"
+    },
+    "turnFailed": "Yürütme başarısız oldu",
+    "notice": {
+      "compaction": "Önceki konuşma özetlendi"
+    },
+    "queue": {
+      "placeholder": "Mesaj ekleyin — mevcut adımdan sonra katılır",
+      "label": "Sıradaki mesajlar",
+      "queued": "Sırada",
+      "delivering": "Konuşmaya katılıyor…",
+      "discard": "Sıradaki mesajı kaldır",
+      "discardFailed": "Bu mesaj zaten konuşmaya katılıyor",
+      "failed": "Mesaj sıraya alınamadı",
+      "send": "Sıraya al"
     }
   },
   "runDetail": {
@@ -1420,7 +1453,8 @@
         "br_equity": "Brezilya hisseleri",
         "uk_equity": "Birleşik Krallık hisseleri",
         "taiwan_equity": "Tayvan Hisseleri",
-        "vietnam_equity": "Vietnam hisseleri"
+        "vietnam_equity": "Vietnam hisseleri",
+        "europe_equity": "Avrupa hisseleri"
       }
     },
     "attribution": "Getiri ayrıştırması",
@@ -1506,11 +1540,8 @@
     "volatility": "Oynaklık",
     "winRate": "Kazanma oranı",
     "profitFactor": "Kâr faktörü",
-    "avgWin": "Ortalama kazanç",
-    "avgLoss": "Ortalama zarar",
     "trades": "İşlemler",
     "maxConsecLosses": "En fazla ardışık zarar",
-    "exposureTime": "Piyasada kalma süresi",
     "avgHoldingPeriod": "Ortalama elde tutma süresi",
     "better": "Daha iyi",
     "worse": "Daha kötü",
@@ -1726,7 +1757,10 @@
       "entry_cost_return": "Giriş maliyeti / hisse nominali",
       "higher": "Daha yüksek",
       "lower": "Daha düşük",
-      "equal": "Eşit"
+      "equal": "Eşit",
+      "scenarioBasis": "İki strateji de tamamlanmış isteği ve aynı spot × oynaklık ızgarasını kullanır. Fark, strateji eksi temeldir ve yalnızca açıklayıcıdır.",
+      "deltaGrid": "Kâr/zarar farkı",
+      "gridCapped": "Karşılaştırma ızgaraları en fazla {{count}} spot noktası kullanır."
     }
   },
   "alphaZoo": {
@@ -1794,6 +1828,7 @@
     "rankBy": "Sıralama ölçütü",
     "pickAtLeast2": "En az iki alfa seçin.",
     "enterAtLeast2": "Karşılaştırmak için en az iki farklı alfa kimliği girin.",
+    "universeNotOffered": "Sunucu {{universe}} varlık evrenini sunmuyor. Başka bir evren seçin.",
     "winner": "Birinci",
     "compared": "karşılaştırıldı",
     "rankedBy": "sıralama ölçütü",
@@ -1828,6 +1863,7 @@
     "universeOption": {
       "csi300": "CSI 300 (Çin A hisseleri)",
       "sp500": "S&P 500 (ABD)",
+      "nifty100": "NIFTY 100 (Hindistan)",
       "btc-usdt": "BTC-USDT (Kripto)",
       "equity_cn": "Çin A hisseleri",
       "equity_us": "ABD hisseleri",
@@ -1865,7 +1901,6 @@
     "selectAlphaForCompare": "{{id}} alfasını karşılaştırmak için seç",
     "failedToLoadAlpha": "Alfa yüklenemedi",
     "failedToStartBench": "Değerlendirme başlatılamadı",
-    "singleAssetHint": "{{message}} Anlamlı bir kesitsel IC için `sp500` veya `csi300` deneyin.",
     "benchStreamError": "Değerlendirme akışı hatası",
     "job": "İş {{id}}…",
     "compareStreamError": "Karşılaştırma akışı hatası",
@@ -2094,6 +2129,7 @@
     "presets": {
       "investment_committee": "Yatırım komitesi incelemesi",
       "quant_strategy_desk": "Nicel strateji masası",
+      "research": "Araştırma",
       "value_investing_committee": "Değer yatırımı komitesi"
     }
   },
@@ -2495,7 +2531,6 @@
       "scheduled": "Bir araştırma görevini zamanlayarak tekrarlayın.",
       "runtime": "Aracı kurum bağlantılarını ve işlem çalışma durumunu kontrol edin.",
       "settings": "Modelleri, veri kaynaklarını ve aracı kurum bağlantılarını yapılandırın.",
-      "pixelOffice": "Araştırma görevlerini planlayın ve atayın. Atama yürütmeyi başlatmaz; rütbeler yalnızca etikettir ve işlem yetkisi vermez.",
       "paperTrading": "Günlük işlemleri sanal fonlarla deneyin. Aracı kuruma emir gönderilmez. Sonuçlar nakit temettüleri içermez ve toplam getiriyi göstermez.",
       "researchArtifacts": "Kanıta dayalı analizleri oturumlar arasında kaydedin ve yeniden kullanın.",
       "researchLab": "Maliyetleri, sabitlenmiş örneklem dışı parametreleri, faktör tanımlarını ve kaydedilmiş kanıtları sınayın."
@@ -2509,7 +2544,6 @@
       "scheduled": "Araştırma talimatını girin, sıklığını seçip kaydedin. Çalıştırma için yerel zamanlayıcı etkin olmalıdır; gönderim için de yapılandırılmış bir kanal gerekir.",
       "runtime": "Önce Ayarlar veya Portföy’de bir aracı kurum bağlantısı kurun. Kullanılabilir işlemler, kurumun yeteneklerine ve verdiğiniz yetkiye bağlıdır.",
       "settings": "Başlamak için bir model yapılandırın. Gerektikçe veri kaynakları veya aracı kurum bağlantıları ekleyin; kamuya açık piyasa araştırması için aracı kurum hesabı gerekmez.",
-      "pixelOffice": "Araştırma görevlerini planlayın ve atayın. Atama yürütmeyi başlatmaz; rütbeler yalnızca etikettir ve işlem yetkisi vermez.",
       "paperTrading": "Yalnızca tamamlanmış günlük mumlar işlenir. Stratejiler önceki günleri okur ve işlem gününün kapanışında gerçekleşir. Normal kapanıştan 30 dakika sonrasını bekleyin; otomatik çalıştırma planlanmaz.",
       "researchArtifacts": "Önceki analizleri arayın, herhangi bir revizyonu açın veya yeni kanıtla bağlantılı revizyon oluşturun. Eski sonuçlar değişmez.",
       "researchLab": "Maliyetleri, sabitlenmiş örneklem dışı parametreleri, faktör tanımlarını ve kaydedilmiş kanıtları sınayın."
@@ -2545,7 +2579,7 @@
     "ready_tushare_ready": "Tushare yapılandırılmış. CSI 300 ayrıca günlük veri, düzeltme faktörü ve tarihsel bileşen izinleri gerektirir.",
     "ready_tushare_token_missing": "CSI 300 için Tushare belirteci ve veri izinleri gerekir. Ayarlar’da yapılandırın veya S&P 500 kullanın.",
     "ready_tushare_dependency_missing": "Tushare bağımlılığını yükleyin veya S&P 500 kullanın.",
-    "ready_single_asset": "BTC-USDT tek bir varlıktır; kesitsel IC bir hisse evreni gerektirir. CSI 300 veya S&P 500 seçin.",
+    "ready_single_asset": "{{universe}} tek bir varlıktır; kesitsel IC bir hisse evreni gerektirir. Bir hisse evreni seçin.",
     "stage_loading_data": "Hisse evreni ve fiyat geçmişi yükleniyor…",
     "stage_preparing_returns": "İleri dönem getiriler hazırlanıyor…",
     "stage_computing": "Faktör puanları hesaplanıyor…",
@@ -2597,41 +2631,6 @@
     "preview": "Test başarılı: {{preview}}",
     "error": "Sağlayıcı testi başarısız: {{error}}",
     "waiting": "Sağlayıcı normalden uzun sürüyor ({{seconds}} sn). İstek sunucu zaman aşımına kadar devam edecek."
-  },
-  "pixelOffice": {
-    "title": "Piksel Ofis",
-    "description": "Araştırma görevlerini planlayın ve atayın. Atama yürütmeyi başlatmaz; rütbeler yalnızca etikettir ve işlem yetkisi vermez.",
-    "refresh": "Yenile",
-    "loading": "Ofis yükleniyor…",
-    "unavailable": "Ofis kullanılamıyor. Yenilemeyi deneyin.",
-    "floor": "Ofis alanı",
-    "taskCount": "Açık görevler: {{count}}",
-    "board": "Görev panosu",
-    "empty": "Henüz görev yok.",
-    "assignee": "Sorumlu",
-    "unassigned": "Atanmamış",
-    "result": "Tamamlama sonucu",
-    "complete": "Tamamlanmayı kaydet",
-    "create": "Görev oluştur",
-    "taskTitle": "Görev başlığı",
-    "instructions": "Talimatlar",
-    "priority": "Öncelik",
-    "ranksTitle": "Organizasyon rütbeleri",
-    "priorities": {
-      "low": "Düşük",
-      "normal": "Normal",
-      "high": "Yüksek"
-    },
-    "statuses": {
-      "queued": "Sırada",
-      "assigned": "Atanmış",
-      "completed": "Tamamlanmış"
-    },
-    "ranks": {
-      "Operator": "Üye",
-      "Senior": "Kıdemli",
-      "Lead": "Lider"
-    }
   },
   "runnerBudget": {
     "unavailable": "Model harcama durumu okunamıyor.",
@@ -2784,6 +2783,8 @@
     "failed": "Başarısız",
     "report": "Araştırma raporu",
     "download": "JSON indir",
+    "downloadOosCsv": "Örneklem dışı portföy değeri CSV",
+    "downloadFoldsCsv": "Fold denetimi CSV",
     "scenario": "Senaryo",
     "return": "Getiri",
     "drawdown": "Düşüş",

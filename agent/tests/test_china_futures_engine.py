@@ -217,8 +217,22 @@ class TestCommission:
 
     def test_commission_override(self) -> None:
         engine = _make_engine(commission_override=0.001)
+        engine._active_symbol = "IF2406.CFFEX"
         comm = engine.calc_commission(5, 4000.0, 1, is_open=True)
-        assert comm == pytest.approx(5 * 4000.0 * 0.001)
+        # The override is a per-notional rate and must include IF's multiplier.
+        assert comm == pytest.approx(5 * 4000.0 * 300 * 0.001)
+
+    def test_commission_override_matches_the_table_rate(self) -> None:
+        """The same rate must cost the same whether it comes from the table or the override."""
+        rate = _COMMISSION["IF"][1]
+        table = _make_engine()
+        table._active_symbol = "IF2406.CFFEX"
+        override = _make_engine(commission_override=rate)
+        override._active_symbol = "IF2406.CFFEX"
+
+        assert override.calc_commission(2, 5000.0, 1, True) == pytest.approx(
+            table.calc_commission(2, 5000.0, 1, True)
+        )
 
 
 # ---------------------------------------------------------------------------
