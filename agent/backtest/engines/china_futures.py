@@ -161,7 +161,8 @@ class ChinaFuturesEngine(FuturesBaseEngine):
     Config keys:
       - slippage: default 0.0005
       - margin_rate_override: override margin rate for all products
-      - commission_override: override commission for all products
+      - commission_override: override the per-notional commission rate for all
+        products (applied to each contract's notional value)
     """
 
     #: (product, field) -> the generic constant this run was priced on. A
@@ -282,7 +283,10 @@ class ChinaFuturesEngine(FuturesBaseEngine):
         asymmetry (some products charge different rates for close-today).
         """
         if self._commission_override is not None:
-            return size * price * self._commission_override
+            # The override is a per-notional rate, so it applies to the contract
+            # value (size * price * multiplier) just like the table rate path.
+            cm = self.get_contract_multiplier(self._active_symbol)
+            return size * price * cm * self._commission_override
         return self.calc_commission_for_symbol(self._active_symbol, size, price, is_open)
 
     def calc_commission_for_symbol(
